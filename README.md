@@ -39,38 +39,47 @@ As databases grow, performance degrades and storage costs increase. ArchiveLake 
 ## 🏗 Serverless Architecture (AWS)
 
 ```mermaid
-architecture-beta
-    group users(cloud)[Users]
-    group frontend(logos:react)[Frontend SPA]
-    group backend_api(aws:api-gateway)[API & Compute]
-    group data_processing(aws:elastic-map-reduce)[Data Extraction & Validation]
-    group storage(aws:s3)[Storage & Lakehouse]
-
-    service user(users)[Browser / Admin] in users
-    service web(logos:amazon-s3)[S3 Static Hosting] in frontend
-    service cdn(aws:cloudfront)[CloudFront] in frontend
+flowchart LR
+    %% Entities
+    User((User / Admin))
     
-    service cognito(aws:cognito)[AWS Cognito] in backend_api
-    service apigw(aws:api-gateway)[API Gateway] in backend_api
-    service lambda(aws:lambda)[AWS Lambda] in backend_api
-    service ddb(aws:dynamodb)[DynamoDB] in backend_api
+    subgraph Frontend Subsystem
+        S3Web[S3 Static Hosting]
+        CFN[AWS CloudFront CDN]
+    end
     
-    service stepfn(aws:step-functions)[AWS Step Functions] in data_processing
-    service glue(aws:glue)[AWS Glue Jobs] in data_processing
-    service s3_lake(aws:s3)[S3 Data Lake] in storage
-    service athena(aws:athena)[Amazon Athena] in storage
+    subgraph Backend API
+        Cognito[AWS Cognito]
+        API[API Gateway]
+        Lambda[AWS Lambda]
+        DDB[(DynamoDB)]
+    end
+    
+    subgraph Data Processing
+        StepFn[AWS Step Functions]
+        Glue[AWS Glue Jobs]
+    end
+    
+    subgraph Lakehouse
+        S3Lake[(S3 Data Lake\nIceberg)]
+        Athena[Amazon Athena]
+    end
 
-    user:R --> L:web
-    web:T --> B:cdn
-    user:R --> L:cognito
-    user:B --> T:apigw
-    apigw:B --> T:lambda
-    lambda:L --> R:ddb
-    lambda:B --> T:stepfn
-    stepfn:B --> T:glue
-    glue:R --> L:s3_lake
-    athena:L --> R:s3_lake
-    lambda:L --> R:athena
+    %% Flows
+    User -. Browser Access .-> CFN
+    CFN --> S3Web
+    User <-->|Auth| Cognito
+    User -->|API Requests| API
+    
+    API --> Lambda
+    Lambda <-->|Config & Logs| DDB
+    Lambda -->|Trigger Workflow| StepFn
+    
+    StepFn -->|Start Archival/Validation| Glue
+    Glue -->|Extract & Catalog| S3Lake
+    
+    Athena -->|Query| S3Lake
+    Lambda -->|Execute Queries| Athena
 ```
 
 ### Flow of Execution
