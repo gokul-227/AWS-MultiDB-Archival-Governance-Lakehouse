@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+.terraform/
+terraform.tfstate*
+temp/
+__pycache__/
+myenv/
