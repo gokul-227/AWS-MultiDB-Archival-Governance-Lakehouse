@@ -107,7 +107,7 @@ Cloud-Data-Archival-Solution/
 │       ├── context/             # React Context for global state (Auth)
 │       ├── pages/               # Main application views (Dashboard, etc.)
 │       └── services/            # API integration modules
-│── screenshots/                 # Application screenshots
+│── Screenshots/                 # Application screenshots
 │── scripts/                     # Shell scripts
 │   └── deploy.sh                # Main automated deployment script
 │── terraform/                   # Infrastructure as Code
@@ -121,28 +121,28 @@ Cloud-Data-Archival-Solution/
 ## 🖼 Screenshots
 
 ### 1. Dashboard
-![Dashboard](screenshots/Dashboard.png)
+![Dashboard](Screenshots/Dashboard.png)
 
 ### 2. Database Connections
-![Connections](screenshots/Connections.png)
+![Connections](Screenshots/Connections.png)
 
 ### 3. Browse & Select Tables
-![Browse Tables](screenshots/Browse_Tables.png)
+![Browse Tables](Screenshots/Browse_Tables.png)
 
 ### 4. Archive Jobs Workflow
-![Archive Jobs](screenshots/Archive_Jobs.png)
+![Archive Jobs](Screenshots/Archive_Jobs.png)
 
 ### 5. Execution Logs & Validations
-![Logs](screenshots/Logs.png)
+![Logs](Screenshots/Logs.png)
 
 ### 6. Athena Query Console
-![Athena Console](screenshots/Athena_Console.png)
+![Athena Console](Screenshots/Athena_Console.png)
 
 ### 7. Settings / Profile
-![Settings](screenshots/Settings.png)
+![Settings](Screenshots/Settings.png)
 
 ### 8. Authentication (Login)
-![Login](screenshots/Login.png)
+![Login](Screenshots/Login.png)
 
 ---
 
