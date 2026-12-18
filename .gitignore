@@ -6,3 +6,12 @@ terraform.tfstate*
 temp/
 __pycache__/
 myenv/
+
+# Never commit state, credentials or local settings
+*.tfstate
+*.tfstate.*
+*.tfvars
+*credentials*.csv
+.env
+.env.*
+!.env.example
